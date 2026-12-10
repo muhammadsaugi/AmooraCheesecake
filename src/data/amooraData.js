@@ -12,7 +12,7 @@ export const BRAND = {
   email: "amoorachocolava@gmail.com",
   whatsappDisplay: "0881082361079",
   whatsappNumber: "62881082361079",
-  adminHours: "Setiap hari, pukul 09.00–20.00 WIB",
+  adminHours: "Senin–Jumat, pukul 09.00–20.00 WIB",
   instagramHandle: "@amoora.cheesecake",
   instagramUrl: "https://www.instagram.com/amoora.cheesecake?gwpx=N3dldm9rbjdsbmpp&utm_source=qr",
   tiktokHandle: "@amoora.chocolava",
@@ -146,7 +146,7 @@ export const PREORDER_STEPS = [
   {
     step: "02",
     title: "Kirim Pesanan",
-    desc: "Hubungi Admin WhatsApp 0881082361079 setiap hari pukul 09.00–20.00 WIB.",
+    desc: "Hubungi Admin WhatsApp 0881082361079 pada hari Senin–Jumat pukul 09.00–20.00 WIB.",
   },
   {
     step: "03",
