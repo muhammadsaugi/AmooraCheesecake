@@ -1,8 +1,7 @@
 export const BRAND = {
   name: "Amoora Chocolava Cheesecake",
   shortName: "Amoora",
-  owner: "Raisa Alatas",
-  npm: "0125086661",
+  owner: "Raisa Alatas & Sauqi Segaf",
   taglineEn: "Can't choose between chocolate and cheese? Don't.",
   taglineId: "Bingung pilih cokelat atau keju? Nggak usah, dua-duanya ada.",
   philosophyTitle: "Two Layers, One Happiness.",
@@ -14,9 +13,10 @@ export const BRAND = {
   whatsappDisplay: "0881082361079",
   whatsappNumber: "62881082361079",
   adminHours: "Setiap hari, pukul 09.00–20.00 WIB",
-  instagramHandle: "@amo0raaaaa",
-  instagramUrl: "https://www.instagram.com/amo0raaaaa/",
-  tiktokStatus: "Menyusul",
+  instagramHandle: "@amoora.cheesecake",
+  instagramUrl: "https://www.instagram.com/amoora.cheesecake?gwpx=N3dldm9rbjdsbmpp&utm_source=qr",
+  tiktokHandle: "@amoora.chocolava",
+  tiktokUrl: "https://www.tiktok.com/@amoora.chocolava?_r=1&_t=ZS-9C6YtKMrYQr",
 };
 
 export const NAV_LINKS = [
@@ -180,11 +180,12 @@ export const VIDEOS = [
   },
   {
     id: "video-2",
-    label: "Video 2 • TikTok",
+    label: "Video 2 • YouTube",
     title: "Review Cheesecake Amoora",
     desc: "Intip reaksi dan ulasan jujur pelanggan yang sudah mencicipi perpaduan cokelat dan keju dalam satu gigitan.",
-    url: "https://vt.tiktok.com/ZSp3s6c3B/",
-    platform: "TikTok",
+    url: "https://youtu.be/8Fi9iXJakMc?si=XHTSO8GBhdHfM_5t",
+    embedId: "8Fi9iXJakMc",
+    platform: "YouTube",
     thumbnail: "/images/product-box.jpg",
   },
 ];

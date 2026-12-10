@@ -38,6 +38,7 @@ export default function App() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [activeArticle, setActiveArticle] = useState(null);
   const [playYoutube, setPlayYoutube] = useState(false);
+  const [playYoutube2, setPlayYoutube2] = useState(false);
 
   const openOrderModal = (product = null) => {
     setSelectedProduct(product);
@@ -533,27 +534,34 @@ export default function App() {
               </div>
             </div>
 
-            {/* Video 2: TikTok Showcase */}
+            {/* Video 2: YouTube Embed */}
             <div className="reveal-item shimmer-border flex flex-col overflow-hidden rounded-3xl bg-[#22140D]">
               <div className="relative aspect-video overflow-hidden bg-[#160D08]">
-                <img
-                  src={VIDEOS[1].thumbnail}
-                  alt={VIDEOS[1].title}
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/50 p-6 text-center">
-                  <a
-                    href={VIDEOS[1].url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-[#C89B6E] to-[#DFB78C] text-[#160D08] shadow-xl transition hover:scale-110"
+                {playYoutube2 ? (
+                  <iframe
+                    src={`https://www.youtube.com/embed/${VIDEOS[1].embedId}?autoplay=1`}
+                    title={VIDEOS[1].title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="h-full w-full border-0"
+                  />
+                ) : (
+                  <button
+                    onClick={() => setPlayYoutube2(true)}
+                    className="group relative h-full w-full cursor-pointer overflow-hidden text-left"
                   >
-                    <Play className="ml-1 h-7 w-7 fill-current" />
-                  </a>
-                  <span className="mt-3 rounded-full bg-[#160D08]/80 px-3 py-1 text-xs font-medium text-[#DFB78C]">
-                    Tonton Video Review di TikTok
-                  </span>
-                </div>
+                    <img
+                      src={VIDEOS[1].thumbnail}
+                      alt={VIDEOS[1].title}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/45 transition group-hover:bg-black/30">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-[#C89B6E] to-[#DFB78C] text-[#160D08] shadow-xl transition group-hover:scale-110">
+                        <Play className="ml-1 h-7 w-7 fill-current" />
+                      </span>
+                    </div>
+                  </button>
+                )}
               </div>
               <div className="p-6">
                 <span className="text-xs font-semibold tracking-wider text-[#C89B6E] uppercase">
@@ -571,7 +579,7 @@ export default function App() {
                   rel="noopener noreferrer"
                   className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#DFB78C] hover:underline"
                 >
-                  Buka di TikTok <ExternalLink className="h-3.5 w-3.5" />
+                  Buka di YouTube <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
             </div>
@@ -680,6 +688,15 @@ export default function App() {
                   <Instagram className="h-4 w-4 text-[#DFB78C]" />
                   {BRAND.instagramHandle}
                 </a>
+                <a
+                  href={BRAND.tiktokUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#C89B6E]/35 bg-[#160D08]/60 px-5 py-3 text-sm font-semibold text-[#F7EFE6] transition hover:border-[#DFB78C]"
+                >
+                  <ExternalLink className="h-4 w-4 text-[#DFB78C]" />
+                  TikTok {BRAND.tiktokHandle}
+                </a>
               </div>
             </div>
 
@@ -731,12 +748,24 @@ export default function App() {
                 <div className="mt-3 text-xs font-semibold tracking-wider text-[#C89B6E] uppercase">
                   Media Sosial
                 </div>
-                <p className="mt-1 text-sm text-[#EADBC8]/85">
+                <a
+                  href={BRAND.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1.5 flex items-center gap-1.5 text-sm text-[#EADBC8]/85 hover:text-[#DFB78C]"
+                >
                   Instagram: {BRAND.instagramHandle}
-                </p>
-                <p className="mt-1 text-xs text-[#EADBC8]/60">
-                  TikTok: {BRAND.tiktokStatus}
-                </p>
+                  <ExternalLink className="h-3 w-3 shrink-0" />
+                </a>
+                <a
+                  href={BRAND.tiktokUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1.5 flex items-center gap-1.5 text-sm text-[#EADBC8]/85 hover:text-[#DFB78C]"
+                >
+                  TikTok: {BRAND.tiktokHandle}
+                  <ExternalLink className="h-3 w-3 shrink-0" />
+                </a>
               </div>
             </div>
           </div>
@@ -764,8 +793,7 @@ export default function App() {
 
           <div className="text-xs text-[#EADBC8]/60">
             © {new Date().getFullYear()} {BRAND.name} • Oleh{" "}
-            <span className="text-[#DFB78C]">{BRAND.owner}</span> (NPM{" "}
-            {BRAND.npm})
+            <span className="text-[#DFB78C]">{BRAND.owner}</span>
           </div>
         </div>
       </footer>
