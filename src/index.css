@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-cocoa-950: #160D08;
+  --color-cocoa-900: #22140D;
+  --color-cocoa-800: #331F14;
+  --color-cocoa-700: #4A2E1F;
+  --color-gold-400: #DFB78C;
+  --color-gold-500: #C89B6E;
+  --color-gold-600: #A5784C;
+  --color-cream-50: #FCF8F3;
+  --color-cream-100: #F7EFE6;
+  --color-cream-200: #EADBC8;
+}
+
+html {
+  background-color: #160D08;
+  color: #F7EFE6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #160D08;
+}
+::-webkit-scrollbar-thumb {
+  background: #4A2E1F;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C89B6E;
+}
+
+/* Glass & artisan card helpers */
+.glass-cocoa {
+  background: rgba(34, 20, 13, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(200, 155, 110, 0.18);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #F7EFE6 0%, #DFB78C 48%, #C89B6E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.shimmer-border {
+  position: relative;
+}
+.shimmer-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(223, 183, 140, 0.45), rgba(74, 46, 31, 0.2), rgba(200, 155, 110, 0.35));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
