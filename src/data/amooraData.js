@@ -1,7 +1,7 @@
 export const BRAND = {
   name: "Amoora Chocolava Cheesecake",
   shortName: "Amoora",
-  owner: "Raisa Alatas & Sauqi Segaf",
+  owner: "mi amor",
   taglineEn: "Can't choose between chocolate and cheese? Don't.",
   taglineId: "Bingung pilih cokelat atau keju? Nggak usah, dua-duanya ada.",
   philosophyTitle: "Two Layers, One Happiness.",
